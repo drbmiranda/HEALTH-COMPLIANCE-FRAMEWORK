@@ -1,0 +1,68 @@
+name: compliance-scan
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  pii-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  policy-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate required policy files exist
+        run: |
+          test -f packages/mcp-gateway/src/policies/default-policy.yaml
+          test -f packages/mcp-gateway/src/policies/field-classifications.yaml
+
+      - name: Validate audit schema exists
+        run: test -f audit-logs/schema.sql
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Block obviously non-cleared analytics packages
+        run: |
+          if grep -R -E '"(segment|mixpanel|fullstory|hotjar)"' . --include=package.json; then
+            echo "Non-cleared analytics dependency detected"
+            exit 1
+          fi
+
+  gateway-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Placeholder middleware test gate
+        run: |
+          test -f packages/mcp-gateway/src/middleware/request-router.ts
+          test -f packages/mcp-gateway/src/middleware/policy-engine.ts
+          test -f packages/mcp-gateway/src/middleware/redaction-engine.ts

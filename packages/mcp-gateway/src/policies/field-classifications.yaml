@@ -1,0 +1,16 @@
+fields:
+  patient_id: SAFE
+  uuid: SAFE
+  full_name: DIRECT_IDENTIFIER
+  first_name: QUASI_IDENTIFIER
+  last_initial: QUASI_IDENTIFIER
+  dob: DIRECT_IDENTIFIER
+  ssn: DIRECT_IDENTIFIER
+  mrn: DIRECT_IDENTIFIER
+  address: DIRECT_IDENTIFIER
+  diagnosis: CLINICAL
+  medications: CLINICAL
+  notes: CLINICAL
+  screening_status: SAFE
+  grade_level: SAFE
+  tenant_id: INTERNAL

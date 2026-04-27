@@ -1,0 +1,80 @@
+resources:
+  patient_record:
+    default: deny
+    allowed_tools:
+      - get-patient
+      - vision-screenings
+    roles:
+      clinician:
+        purposes:
+          - treatment
+          - operations
+        allow_fields:
+          - patient_id
+          - full_name
+          - first_name
+          - last_initial
+          - dob
+          - diagnosis
+          - medications
+          - screening_status
+          - notes
+          - grade_level
+        transform_fields:
+          notes: ALLOW
+      care_coordinator:
+        purposes:
+          - treatment
+          - operations
+        allow_fields:
+          - patient_id
+          - full_name
+          - screening_status
+          - medications
+        transform_fields:
+          full_name: MASK
+      school_staff:
+        purposes:
+          - operations
+        allow_fields:
+          - patient_id
+          - first_name
+          - last_initial
+          - grade_level
+          - screening_status
+        redact_fields:
+          - full_name
+          - dob
+          - diagnosis
+          - medications
+          - notes
+        transform_fields:
+          patient_id: TOKENIZE
+          first_name: MASK
+      guardian:
+        purposes:
+          - treatment
+          - support
+        allow_fields:
+          - patient_id
+          - full_name
+          - screening_status
+        transform_fields:
+          patient_id: TOKENIZE
+      system_admin:
+        purposes:
+          - compliance
+          - operations
+        allow_fields:
+          - patient_id
+          - screening_status
+        transform_fields:
+          patient_id: TOKENIZE
+      service_account:
+        purposes:
+          - operations
+        allow_fields:
+          - patient_id
+          - screening_status
+        transform_fields:
+          patient_id: TOKENIZE

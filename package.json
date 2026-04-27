@@ -1,0 +1,14 @@
+{
+  "name": "healthstack-vault-framework",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "demo": "node packages/mcp-gateway/prototype/demo.mjs",
+    "test": "node --test packages/mcp-gateway/prototype/*.test.mjs",
+    "seed": "node packages/mcp-gateway/prototype/seed.mjs",
+    "mcp": "node packages/mcp-gateway/prototype/mcp-server.mjs"
+  }
+}
